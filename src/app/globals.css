@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Narayan-Varchas design tokens.
+ * Colours sampled from the supplied logo and the approved Phase 1 design.
+ * Rule: white / warm cream canvas, navy as a controlled anchor, gold for CTAs.
+ */
+@theme {
+  --color-navy: #0a3a73;
+  --color-navy-deep: #082d5a;
+  --color-blue: #0b4e94;
+  --color-gold: #f7b32b;
+  --color-gold-deep: #e2a331;
+  --color-gold-soft: #fff4dc;
+  --color-cream: #fef9f2;
+  --color-cream-deep: #fbf1e2;
+  --color-soft: #f4f8fb;
+  --color-page: #fdfdfe;
+  --color-ink: #1d2b44;
+  --color-muted: #6b778a;
+  --color-line: #e8ebf0;
+  --color-success: #2e8b3d;
+  --color-danger: #e23b3b;
+  --color-story: #1d1814;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(16 38 77 / 0.04), 0 4px 14px rgb(16 38 77 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(16 38 77 / 0.06), 0 12px 28px rgb(16 38 77 / 0.12);
+  --shadow-pill: 0 2px 10px rgb(226 163 49 / 0.18);
+
+  --radius-card: 10px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-navy);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lenis recommended CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@layer utilities {
+  .container-nv {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4.2vw, 64px);
+  }
+  @media (min-width: 1440px) {
+    .container-nv {
+      max-width: 1440px;
+    }
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* GSAP reveal: hidden only when JS has enabled motion */
+.motion-ok [data-reveal] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
