@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categories.flatMap((c) =>
       c.subcategories.filter((s) => products.some((p) => p.subcategory === s.slug && p.category === c.slug)).map((s) => `/shop/${c.slug}/${s.slug}`),
     ),
+    ...products.map((p) => `/product/${p.slug}`),
     ...collections.filter((c) => c.select(products).length).map((c) => `/collections/${c.slug}`),
     ...Object.keys(infoPages).map((s) => `/pages/${s}`),
   ];

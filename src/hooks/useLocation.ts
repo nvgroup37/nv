@@ -1,6 +1,7 @@
 "use client";
 
 import { createPersistedStore, useStore } from "@/lib/store";
+export { isValidPincode, checkServiceability } from "@/lib/serviceability";
 
 export interface DeliveryLocation {
   pincode: string;
@@ -11,16 +12,6 @@ export interface DeliveryLocation {
 const DEFAULT: DeliveryLocation = { pincode: "", label: "Hyderabad, Telangana" };
 
 const locationStore = createPersistedStore<DeliveryLocation>("nv-location-v1", DEFAULT);
-
-export const isValidPincode = (v: string) => /^[1-9][0-9]{5}$/.test(v.trim());
-
-/**
- * Serviceability is NOT checked against any real network in Phase 1.
- * Plug the delivery-partner API in here later; components already await it.
- */
-export async function checkServiceability(pincode: string): Promise<{ status: "unverified"; pincode: string }> {
-  return { status: "unverified", pincode };
-}
 
 export function useDeliveryLocation() {
   const location = useStore(locationStore);

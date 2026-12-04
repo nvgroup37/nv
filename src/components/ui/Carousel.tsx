@@ -9,6 +9,8 @@ interface CarouselProps {
   /** Tailwind classes for each slide width, e.g. basis for N visible items. */
   itemClassName: string;
   gapClassName?: string;
+  /** Keep arrows within the container (for wide layouts with small gutters). */
+  insetArrows?: boolean;
 }
 
 export function ArrowButton({
@@ -42,7 +44,7 @@ export function ArrowButton({
  * Native scroll-snap carousel: keyboard, touch and trackpad work for free;
  * arrow buttons page by one card. No animation library required.
  */
-export function Carousel({ label, children, itemClassName, gapClassName = "gap-4" }: CarouselProps) {
+export function Carousel({ label, children, itemClassName, gapClassName = "gap-4", insetArrows = false }: CarouselProps) {
   const track = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -97,14 +99,14 @@ export function Carousel({ label, children, itemClassName, gapClassName = "gap-4
         label={`Previous ${label}`}
         onClick={() => page(-1)}
         disabled={!canPrev}
-        className="absolute left-0 top-1/2 z-10 -translate-x-[calc(100%+6px)] -translate-y-1/2 max-[1400px]:-translate-x-1/2"
+        className={`absolute left-0 top-1/2 z-10 -translate-y-1/2 ${insetArrows ? "-translate-x-1/3" : "-translate-x-[calc(100%+6px)] max-[1400px]:-translate-x-1/2"}`}
       />
       <ArrowButton
         dir="next"
         label={`Next ${label}`}
         onClick={() => page(1)}
         disabled={!canNext}
-        className="absolute right-0 top-1/2 z-10 translate-x-[calc(100%+6px)] -translate-y-1/2 max-[1400px]:translate-x-1/2"
+        className={`absolute right-0 top-1/2 z-10 -translate-y-1/2 ${insetArrows ? "translate-x-1/3" : "translate-x-[calc(100%+6px)] max-[1400px]:translate-x-1/2"}`}
       />
     </div>
   );

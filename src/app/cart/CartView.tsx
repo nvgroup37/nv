@@ -20,26 +20,26 @@ export function CartView() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
       <ul className="divide-y divide-line rounded-xl bg-white ring-1 ring-line">
-        {cart.items.map(({ product: p, qty }) => (
-          <li key={p.id} className="flex items-center gap-4 p-4">
+        {cart.items.map(({ product: p, variant: v, qty }) => (
+          <li key={v.id} className="flex items-center gap-4 p-4">
             <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-cream">
               {p.image && <Image src={p.image} alt={p.imageAlt ?? p.name} fill sizes="80px" className="object-cover" />}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-semibold text-navy">{p.name}</p>
-              <p className="text-sm text-muted">{p.packSize}</p>
-              <p className="mt-1 font-bold text-ink">{rupee((p.price ?? 0) * qty)}</p>
+              <Link href={`/product/${p.slug}`} className="font-semibold text-navy hover:text-blue">{p.name}</Link>
+              <p className="text-sm text-muted">{v.packSize}</p>
+              <p className="mt-1 font-bold text-ink">{rupee((v.price ?? 0) * qty)}</p>
             </div>
-            <div className="flex items-center gap-1 rounded-lg ring-1 ring-line" role="group" aria-label={`${p.name} quantity`}>
-              <button type="button" aria-label="Decrease quantity" onClick={() => cart.setQty(p.id, qty - 1)} className="grid size-9 place-items-center text-navy hover:bg-soft">
+            <div className="flex items-center gap-1 rounded-lg ring-1 ring-line" role="group" aria-label={`${p.name} ${v.packSize} quantity`}>
+              <button type="button" aria-label="Decrease quantity" onClick={() => cart.setQty(p.id, qty - 1, v.id)} className="grid size-9 place-items-center text-navy hover:bg-soft">
                 <Minus className="size-4" />
               </button>
               <span className="w-6 text-center tabular-nums">{qty}</span>
-              <button type="button" aria-label="Increase quantity" onClick={() => cart.add(p.id)} className="grid size-9 place-items-center text-navy hover:bg-soft">
+              <button type="button" aria-label="Increase quantity" onClick={() => cart.add(p.id, 1, v.id)} className="grid size-9 place-items-center text-navy hover:bg-soft">
                 <Plus className="size-4" />
               </button>
             </div>
-            <button type="button" aria-label={`Remove ${p.name}`} onClick={() => cart.remove(p.id)} className="grid size-9 place-items-center rounded-lg text-muted hover:bg-soft hover:text-danger">
+            <button type="button" aria-label={`Remove ${p.name} ${v.packSize}`} onClick={() => cart.remove(p.id, v.id)} className="grid size-9 place-items-center rounded-lg text-muted hover:bg-soft hover:text-danger">
               <Trash2 className="size-4" />
             </button>
           </li>

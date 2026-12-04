@@ -62,3 +62,21 @@ Old Phase 1 URLs (`/products`, `/category/*`, `/offers`, `/search`) permanently 
 - Collections & promo banners: `src/data/collections.ts` (banner offers are demo — not approved).
 - Product photos: 31 placeholder images cropped from the two approved designs, shared across similar products.
   Replace with real photography per product (`image` field in `products.ts`).
+
+## Phase 3 — Product detail pages
+`/product/[slug]` — one template, statically generated for all 75 products (`app/product/[slug]/page.tsx`).
+
+- Gallery (`components/product/ProductGallery.tsx`): thumbnails, prev/next, hover zoom, full-screen lightbox, keyboard.
+  Only photos of that exact product are shown (`gallery` in `products.ts`); products with one photo get a single-image view.
+- Purchase panel: pack-size variants (`variants` — demo extra sizes for Avakaya, Gongura, Chicken), quantity,
+  Add to Cart, Buy Now (→ `CHECKOUT_ENTRY_ROUTE`, currently `/cart`; Phase 4 swaps this), wishlist, share.
+- Cart lines are now keyed by product **and** variant (`nv-cart-v2`; old carts migrate automatically).
+- Delivery checker: `lib/serviceability.ts` — returns `invalid | not-configured | serviceable | unserviceable`.
+  It is NOT configured: fill `SERVICEABLE_PINCODES` (or call an API) and set `SERVICEABILITY_CONFIGURED = true`.
+- Content: `data/product-details.ts`. Verified facts (ingredients, nutrition, allergens, shelf life, ratings) go in
+  `VERIFIED_DETAILS` — empty, so the page shows honest "pending" states. How-to-use/storage text is general guidance
+  per product type and is labelled as such. Allergens obvious from the name (peanut, sesame, fish, prawn) are flagged.
+- Recommendations: `lib/recommendations.ts` (related, frequently bought together — curated demo for Avakaya).
+- Recently viewed: per device (`hooks/useRecentlyViewed.ts`).
+- SEO: per-product title/description/canonical/OG, BreadcrumbList + Product JSON-LD.
+  `offers` are emitted only for non-demo prices; no ratings are emitted.

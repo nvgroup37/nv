@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Heart, Minus, Plus, ShoppingCart } from "lucide-react";
 import type { Product, ProductBadge } from "@/types/catalog";
-import { discountPercent } from "@/data/products";
+import { discountPercent, productHref } from "@/data/products";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { toast } from "@/components/ui/Toast";
@@ -153,10 +154,16 @@ export function ProductCard({
       <article className="group flex items-center gap-5 rounded-[var(--radius-card)] bg-white p-3 shadow-card ring-1 ring-line/70 transition hover:shadow-lift">
         <div className="relative aspect-[1.5/1] w-[190px] shrink-0 overflow-hidden rounded-[7px]">
           <ProductBadgePill badge={product.badge} />
-          <Image src={product.image} alt={product.imageAlt} fill sizes="190px" className="object-cover" priority={priority} />
+          <Link href={productHref(product.slug)} tabIndex={-1} aria-hidden className="absolute inset-0">
+            <Image src={product.image} alt={product.imageAlt} fill sizes="190px" className="object-cover" priority={priority} />
+          </Link>
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[16px] font-semibold text-navy">{product.name}</h3>
+          <h3 className="text-[16px] font-semibold text-navy">
+            <Link href={productHref(product.slug)} className="hover:text-blue">
+              {product.name}
+            </Link>
+          </h3>
           {product.packSize && <p className="mt-1 text-[13px] text-muted">{product.packSize}</p>}
           <div className="mt-2.5">
             <PriceRow product={product} />
@@ -176,6 +183,7 @@ export function ProductCard({
       <div className="relative aspect-[1.5/1] overflow-hidden bg-cream">
         <ProductBadgePill badge={product.badge} />
         <WishlistButton product={product} className="absolute right-2 top-2 z-10" />
+        <Link href={productHref(product.slug)} tabIndex={-1} aria-hidden className="absolute inset-0">
         <Image
           src={product.image}
           alt={product.imageAlt}
@@ -184,9 +192,14 @@ export function ProductCard({
           sizes="(min-width:1440px) 200px, (min-width:1024px) 20vw, 45vw"
           className="object-cover transition duration-500 group-hover:scale-[1.06]"
         />
+        </Link>
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
-        <h3 className="text-[14.5px] font-semibold leading-snug text-navy">{product.name}</h3>
+        <h3 className="text-[14.5px] font-semibold leading-snug text-navy">
+          <Link href={productHref(product.slug)} className="hover:text-blue">
+            {product.name}
+          </Link>
+        </h3>
         {product.packSize && <p className="mt-0.5 text-[12.5px] text-muted">{product.packSize}</p>}
         <div className="mt-2">
           <PriceRow product={product} />

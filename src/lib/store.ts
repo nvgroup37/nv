@@ -8,7 +8,12 @@ import { useSyncExternalStore } from "react";
  * library. Phase 4 can swap the persistence layer for Supabase without
  * touching components, which only use the hooks below.
  */
-export function createPersistedStore<T>(key: string, initial: T) {
+export function createPersistedStore<T>(
+  key: string,
+  initial: T,
+  /** Optional one-time migration from an older storage key. */
+  legacy?: { key: string; migrate: (old: unknown) => T },
+) {
   let state = initial;
   let hydrated = false;
   const listeners = new Set<() => void>();
@@ -19,6 +24,14 @@ export function createPersistedStore<T>(key: string, initial: T) {
     try {
       const raw = window.localStorage.getItem(key);
       if (raw) state = JSON.parse(raw) as T;
+      else if (legacy) {
+        const old = window.localStorage.getItem(legacy.key);
+        if (old) {
+          state = legacy.migrate(JSON.parse(old));
+          window.localStorage.setItem(key, JSON.stringify(state));
+          window.localStorage.removeItem(legacy.key);
+        }
+      }
     } catch {
       /* corrupted storage — fall back to initial */
     }

@@ -1,4 +1,4 @@
-import type { CategorySlug, Product, ProductBadge, ProductTag, ProductType } from "@/types/catalog";
+import type { CategorySlug, Product, ProductBadge, ProductImage, ProductTag, ProductType, ProductVariant } from "@/types/catalog";
 
 /* ──────────────────────────────────────────────────────────────────────────
  * NARAYAN-VARCHAS MASTER CATALOGUE — 75 products (names + categories are real)
@@ -27,6 +27,8 @@ const IMG = {
   pGongura: ["/images/products/veg-pickles/gongura-pickle.webp", "Bowl of dark red gongura pickle"],
   pGongura2: ["/images/products/gongura-pickle.webp", "Bowl of red pickle"],
   pJar: ["/images/categories/veg-pickles.webp", "Glass jar of vegetable pickle"],
+  pLemon: ["/images/products/veg-pickles/lemon-pickle.webp", "Bowl of lemon pickle with chillies"],
+  pAllam: ["/images/products/veg-pickles/mango-allam-pickle.webp", "Bowl of mango ginger pickle"],
   nChicken: ["/images/products/non-veg-pickles/chicken-pickle.webp", "Bowl of spicy chicken pickle"],
   nChicken2: ["/images/products/chicken-pickle.webp", "Plate of chicken pickle pieces"],
   nBowl: ["/images/categories/non-veg-pickles.webp", "Bowl of non-veg pickle"],
@@ -99,8 +101,8 @@ const rows: Record<CategorySlug, Row[]> = {
   "veg-pickles": [
     { name: "Tomato Pickle", sub: "fruit-pickles", type: "pickle", img: "pJar", kw: ["tomato"] },
     { name: "Gongura Pickle", sub: "leaf-pickles", type: "pickle", img: "pGongura", price: 299, mrp: 340, badge: "Popular", kw: ["sorrel leaves", "andhra"] },
-    { name: "Lemon Pickle", sub: "fruit-pickles", type: "pickle", img: "pJar", kw: ["nimbu", "lime"] },
-    { name: "Mango Allam Pickle", sub: "mango-pickles", type: "pickle", img: "pMango", kw: ["mango ginger", "allam", "ginger"] },
+    { name: "Lemon Pickle", sub: "fruit-pickles", type: "pickle", img: "pLemon", kw: ["nimbu", "lime"] },
+    { name: "Mango Allam Pickle", sub: "mango-pickles", type: "pickle", img: "pAllam", kw: ["mango ginger", "allam", "ginger"] },
     { name: "Avakaya Mango Pickle", sub: "mango-pickles", type: "pickle", img: "pAvakaya", price: 299, mrp: 340, badge: "Bestseller", kw: ["avakai", "andhra mango"] },
     { name: "Amla Pickle", sub: "fruit-pickles", type: "pickle", img: "pJar", kw: ["gooseberry", "usirikaya"] },
     { name: "Mix Veg Pickle", sub: "mixed-pickles", type: "pickle", img: "pGongura2", kw: ["mixed vegetable"] },
@@ -161,6 +163,48 @@ const rows: Record<CategorySlug, Row[]> = {
   ],
 };
 
+/**
+ * Extra photos that genuinely show the SAME product (from the approved designs).
+ * Products not listed get a single-image gallery — no fake thumbnails.
+ */
+const EXTRA_GALLERY: Record<string, { primary?: ProductImage; extra: ProductImage[] }> = {
+  "avakaya-mango-pickle": {
+    primary: { src: "/images/products/gallery/avakaya-mango-pickle-1.webp", alt: "Narayan-Varchas Avakaya Mango Pickle jar with raw mangoes, chilli powder and a bowl of pickle" },
+    extra: [
+      { src: "/images/products/gallery/avakaya-mango-pickle-2.webp", alt: "Close-up of Avakaya mango pickle pieces in a bowl" },
+      { src: "/images/products/gallery/avakaya-mango-pickle-3.webp", alt: "Avakaya mango pickle served in a clay bowl" },
+      { src: "/images/products/avakaya-mango-pickle.webp", alt: "Avakaya mango pickle with red chillies" },
+    ],
+  },
+  "gongura-pickle": {
+    extra: [
+      { src: "/images/products/veg-pickles/gongura-pickle-2.webp", alt: "Gongura pickle in a bowl" },
+      { src: "/images/products/gongura-pickle.webp", alt: "Gongura pickle served in a dark bowl" },
+    ],
+  },
+  "chicken-pickle": {
+    extra: [
+      { src: "/images/products/non-veg-pickles/chicken-pickle-2.webp", alt: "Chicken pickle pieces in a bowl" },
+      { src: "/images/products/chicken-pickle.webp", alt: "Plate of chicken pickle" },
+    ],
+  },
+  "nalla-karam-podi": {
+    extra: [{ src: "/images/products/karam-podi/nalla-karam-podi-2.webp", alt: "Nalla karam podi in a bowl" }],
+  },
+};
+
+/** DEMO extra pack sizes (design shows these for Avakaya). Not confirmed by the business. */
+const EXTRA_VARIANTS: Record<string, { pack: string; price: number; mrp?: number }[]> = {
+  "avakaya-mango-pickle": [
+    { pack: "500 g", price: 549, mrp: 597 },
+    { pack: "1 kg", price: 999, mrp: 1175 },
+  ],
+  "gongura-pickle": [{ pack: "500 g", price: 549, mrp: 597 }],
+  "chicken-pickle": [{ pack: "500 g", price: 649 }],
+};
+
+const variantId = (slug: string, pack: string) => `${slug}--${pack.toLowerCase().replace(/\s+/g, "")}`;
+
 /** DEMO popularity ranking used for "Popularity" sort and the Bestseller tag. */
 const POPULARITY = [
   "avakaya-mango-pickle", "yellow-gravy-base", "gongura-pickle", "chicken-pickle", "hyderabad-gravy-sauce",
@@ -206,6 +250,23 @@ export const products: Product[] = (Object.keys(rows) as CategorySlug[]).flatMap
     const rank = POPULARITY.indexOf(slug);
     const newIdx = NEW_ARRIVALS.indexOf(slug);
     const [image, alt] = IMG[r.img];
+    const pack = r.pack ?? demo.pack;
+    const g = EXTRA_GALLERY[slug];
+    const imageAlt = `${r.name} — ${alt.toLowerCase()} (placeholder photo)`;
+    const gallery: ProductImage[] = [g?.primary ?? { src: image, alt: imageAlt }, ...(g?.extra ?? [])].filter(
+      (x, idx, arr) => arr.findIndex((y) => y.src === x.src) === idx,
+    );
+    const variants: ProductVariant[] = [
+      { id: variantId(slug, pack), packSize: pack, price, mrp: r.mrp, availability: "unknown", isDemo: true },
+      ...(EXTRA_VARIANTS[slug] ?? []).map((v) => ({
+        id: variantId(slug, v.pack),
+        packSize: v.pack,
+        price: v.price,
+        mrp: v.mrp,
+        availability: "unknown" as const,
+        isDemo: true,
+      })),
+    ];
     return {
       id: slug,
       slug,
@@ -215,11 +276,13 @@ export const products: Product[] = (Object.keys(rows) as CategorySlug[]).flatMap
       subcategory: r.sub,
       productType: r.type,
       image,
-      imageAlt: `${r.name} — ${alt.toLowerCase()} (placeholder photo)`,
+      imageAlt,
       imageIsPlaceholder: true,
+      gallery,
+      variants,
       price,
       mrp: r.mrp,
-      packSize: r.pack ?? demo.pack,
+      packSize: pack,
       pricingIsDemo: true,
       dietary: category === "non-veg-pickles" ? "non-vegetarian" : category === "marinades" || category === "gravy-bases-sauces" ? undefined : "vegetarian",
       tags: [...tags],
@@ -235,6 +298,9 @@ export const products: Product[] = (Object.keys(rows) as CategorySlug[]).flatMap
 );
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
+export const productHref = (slug: string) => `/product/${slug}`;
+export const defaultVariant = (p: Product) => p.variants[0];
+export const variantById = (p: Product, id?: string) => p.variants.find((v) => v.id === id) ?? p.variants[0];
 export const productCount = (category: CategorySlug) => products.filter((p) => p.category === category).length;
 
 export const discountPercent = (p: Pick<Product, "price" | "mrp">) =>

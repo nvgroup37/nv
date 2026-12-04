@@ -46,6 +46,24 @@ export type ProductBadge = "Bestseller" | "Popular" | "New" | "Fresh" | "Limited
 
 export type Availability = "in-stock" | "out-of-stock" | "unknown";
 
+export interface ProductVariant {
+  /** Stable id: `${productSlug}--${packSlug}` */
+  id: string;
+  packSize: string;
+  sku?: string;
+  price?: number;
+  mrp?: number;
+  availability: Availability;
+  /** Inventory system reference, when connected. */
+  inventoryRef?: string;
+  isDemo: boolean;
+}
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -62,7 +80,13 @@ export interface Product {
   /** True while the photo is a stand-in from the design mock-ups. */
   imageIsPlaceholder: boolean;
 
-  /** Commercial data. DEMO until the business supplies verified values. */
+  /** Only images genuinely of this product; first = primary. Length 1 → single-image view. */
+  gallery: ProductImage[];
+
+  /** Purchasable pack sizes; first = default. Single entry → no selector shown. */
+  variants: ProductVariant[];
+
+  /** Commercial data of the DEFAULT variant (used by cards). DEMO until verified. */
   price?: number;
   mrp?: number;
   packSize?: string;
