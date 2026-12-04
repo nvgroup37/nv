@@ -1,4 +1,4 @@
-# Narayan-Varchas — E-commerce (Phase 1: Homepage)
+# Narayan-Varchas — E-commerce (Phases 1–2: Homepage + Catalogue)
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis
 
@@ -6,6 +6,7 @@ Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + S
 npm install
 npm run dev     # http://localhost:3000
 npm run build && npm start
+npm test        # catalogue / search / filter unit tests (Vitest)
 ```
 
 Deploy: import this repo in Vercel (framework auto-detected). Set `NEXT_PUBLIC_SITE_URL` to the live domain.
@@ -46,3 +47,18 @@ They are placeholders: replace with real product photography (same file names = 
   plug the courier/serviceability API in here.
 - Motion: `components/motion/SmoothScroll.tsx` (Lenis synced to GSAP ticker),
   `RevealOnScroll.tsx` (one batched ScrollTrigger). Both respect `prefers-reduced-motion`.
+
+## Phase 2 — Product discovery
+Routes (one reusable template, `components/shop/ListingPage.tsx`):
+`/shop`, `/shop/[category]`, `/shop/[category]/[subcategory]`, `/collections/[slug]`.
+Old Phase 1 URLs (`/products`, `/category/*`, `/offers`, `/search`) permanently redirect.
+
+- Catalogue: `src/data/products.ts` — all 75 products with subcategory, product type, tags, search keywords.
+  Prices, MRPs, pack sizes, badges, popularity and "new" status are **demo** (`pricingIsDemo`, `isDemoData`).
+  Stock is never invented (`availability: "unknown"`), so the availability filter stays off until inventory is connected.
+  Dietary type is derived from product names only (non-veg pickles = non-veg; gravies & marinades left unset).
+- Search: `src/lib/search.ts` — weighted token search over names, Telugu/regional synonyms, category, subcategory, type and tags.
+- Filters/sort/pagination: `src/lib/catalog-query.ts` — pure functions, URL-serialisable state, facet counts.
+- Collections & promo banners: `src/data/collections.ts` (banner offers are demo — not approved).
+- Product photos: 31 placeholder images cropped from the two approved designs, shared across similar products.
+  Replace with real photography per product (`image` field in `products.ts`).

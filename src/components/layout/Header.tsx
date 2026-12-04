@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Heart, MapPin, ShoppingCart, User, Menu } from "lucide-react";
 import { SearchBar } from "./SearchBar";
@@ -92,16 +92,21 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? "shadow-[0_6px_24px_rgb(16_38_77/0.08)]" : ""}`}>
-      <div className="container-nv flex items-center gap-[clamp(16px,2.2vw,36px)] py-2.5">
-        <Link href="/" aria-label="Narayan-Varchas home" className="shrink-0 xl:pl-[clamp(0px,3vw,40px)]">
+      <div className="container-shop flex items-center gap-[clamp(16px,2.2vw,36px)] py-2.5">
+        <Link href="/" aria-label="Narayan-Varchas home" className="flex shrink-0 items-center gap-4 ">
           <Image
             src="/images/brand/logo.webp"
             alt="Narayan-Varchas"
             width={640}
             height={350}
             priority
-            className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[58px]" : "h-[86px]"}`}
+            className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[58px]" : "h-[80px]"}`}
           />
+          <span className="hidden text-[13.5px] leading-snug text-navy min-[1360px]:block">
+            Authentic Taste
+            <br />
+            For Every Kitchen
+          </span>
         </Link>
 
         <button
@@ -118,13 +123,22 @@ export function Header() {
           <ChevronDown className="size-4 text-navy" aria-hidden />
         </button>
 
-        <SearchBar />
+        <Suspense fallback={<div className="h-[48px] max-w-[580px] flex-1 rounded-[9px] bg-soft" />}>
+          <SearchBar />
+        </Suspense>
 
         <nav aria-label="Account" className="ml-auto flex shrink-0 items-center gap-[clamp(8px,1.6vw,26px)]">
           <AccountMenu />
-          <Link href="/wishlist" aria-label={`Wishlist, ${wishlist.count} items`} className="relative rounded-lg p-2 text-navy transition hover:bg-soft">
-            <Heart className="size-[22px]" strokeWidth={1.9} aria-hidden />
-            <CountBadge n={wishlist.count} tone="navy" />
+          <Link
+            href="/wishlist"
+            aria-label={`Wishlist, ${wishlist.count} items`}
+            className="flex items-center gap-2 rounded-lg px-2 py-2 text-[15px] font-semibold text-navy transition hover:bg-soft"
+          >
+            <span className="relative">
+              <Heart className="size-[24px]" strokeWidth={1.9} aria-hidden />
+              <CountBadge n={wishlist.count} tone="navy" />
+            </span>
+            <span className="max-xl:hidden">Wishlist</span>
           </Link>
           <Link href="/cart" aria-label={`Cart, ${count} items`} className="relative rounded-lg p-2 text-navy transition hover:bg-soft">
             <ShoppingCart className="size-[28px]" strokeWidth={1.9} aria-hidden />
@@ -134,16 +148,16 @@ export function Header() {
       </div>
 
       <nav aria-label="Product categories" className="border-y border-line/80 bg-[#fafafb]">
-        <ul className="container-nv no-scrollbar flex h-[50px] items-center justify-between gap-6 overflow-x-auto">
+        <ul className="container-shop no-scrollbar flex h-[52px] items-center justify-between gap-2 overflow-x-auto">
           {mainNav.map((item, i) => {
-            const active = pathname === item.href;
+            const active = item.href === "/shop" ? pathname === "/shop" : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <li key={item.href} className="shrink-0">
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center gap-2 py-3 text-[14px] font-medium transition after:absolute after:inset-x-0 after:bottom-1.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform hover:text-blue hover:after:scale-x-100 ${
-                    active ? "text-blue after:scale-x-100" : "text-navy"
+                  className={`relative flex items-center gap-2 rounded-lg px-3 py-[9px] text-[14px] font-medium transition ${
+                    active ? "bg-gold-soft font-semibold text-navy shadow-[inset_0_0_0_1px_rgb(247_179_43/0.25)]" : "text-navy hover:bg-soft hover:text-blue"
                   }`}
                 >
                   {i === 0 && <Menu className="size-[18px]" strokeWidth={2.2} aria-hidden />}

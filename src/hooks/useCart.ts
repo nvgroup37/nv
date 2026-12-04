@@ -42,7 +42,7 @@ export function useCart() {
       .map((l) => ({ ...l, product: productBySlug(l.productId) }))
       .filter((l): l is typeof l & { product: NonNullable<typeof l.product> } => Boolean(l.product));
     const count = items.reduce((n, l) => n + l.qty, 0);
-    const subtotal = items.reduce((n, l) => n + (l.product.commercials?.price ?? 0) * l.qty, 0);
+    const subtotal = items.reduce((n, l) => n + (l.product.price ?? 0) * l.qty, 0);
     const qtyOf = (id: string) => lines.find((l) => l.productId === id)?.qty ?? 0;
     return { items, count, subtotal, qtyOf, ...cartActions };
   }, [lines]);

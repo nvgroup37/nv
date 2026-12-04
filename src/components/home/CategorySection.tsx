@@ -13,7 +13,7 @@ export function CategorySection() {
           id="category-heading"
           title="Shop by Category"
           subtitle="Explore our complete range of authentic Indian food products"
-          action={{ label: "View All Products", href: "/products" }}
+          action={{ label: "View All Products", href: "/shop" }}
         />
         <ul className="grid grid-cols-2 gap-[clamp(10px,1.1vw,16px)] sm:grid-cols-4 xl:grid-cols-7">
           {categories.map((c) => (

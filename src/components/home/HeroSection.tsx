@@ -28,7 +28,7 @@ const slides: Slide[] = [
     eyebrow: ["Traditional Recipes", "Premium Ingredients"],
     title: ["Authentic", "Indian Flavours,", "Now at Your Doorstep"],
     tags: ["Pickles", "Gravies", "Marinades", "Premixes", "Fresh Batters"],
-    cta: { label: "Shop Now", href: "/products" },
+    cta: { label: "Shop Now", href: "/shop" },
     image: "/images/hero/hero-pickles.webp",
     alt: "Narayan-Varchas pickle jar with a bowl of red chilli pickle, lemons and spices on a rustic table",
   },
@@ -38,7 +38,7 @@ const slides: Slide[] = [
     eyebrow: ["Andhra Style", "Small-Batch Flavour"],
     title: ["Traditional", "Pickles & Karam Podi,", "Made the Old Way"],
     tags: ["Avakaya", "Gongura", "Chicken", "Nalla Karam", "Kandi Podi"],
-    cta: { label: "Shop Pickles", href: "/category/veg-pickles" },
+    cta: { label: "Shop Pickles", href: "/shop/veg-pickles" },
     images: [
       { src: "/images/categories/veg-pickles.webp", alt: "Jar of vegetable pickle" },
       { src: "/images/categories/non-veg-pickles.webp", alt: "Bowl of chicken pickle" },
@@ -51,7 +51,7 @@ const slides: Slide[] = [
     eyebrow: ["Ready to Cook", "Restaurant-Style Taste"],
     title: ["Ready-to-Cook", "Gravy Bases,", "Dinner in Minutes"],
     tags: ["Butter", "Korma", "Hyderabad", "Kadai", "Malabar"],
-    cta: { label: "Shop Gravy Bases", href: "/category/gravy-bases-sauces" },
+    cta: { label: "Shop Gravy Bases", href: "/shop/gravy-bases-sauces" },
     images: [
       { src: "/images/occasions/everyday-cooking.webp", alt: "Bowl of curry made with a gravy base" },
       { src: "/images/categories/gravy-bases.webp", alt: "Rich orange gravy" },
@@ -64,7 +64,7 @@ const slides: Slide[] = [
     eyebrow: ["Fresh Every Batch", "Millet & Rice Varieties"],
     title: ["Fresh", "Idli & Dosa Batters,", "Soft Every Morning"],
     tags: ["Plain Rice", "Ragi", "Millet", "Rava Idli", "Brown Rice"],
-    cta: { label: "Shop Batters", href: "/category/idli-dosa-batters" },
+    cta: { label: "Shop Batters", href: "/shop/idli-dosa-batters" },
     images: [
       { src: "/images/occasions/quick-healthy.webp", alt: "Idlis and dosa on a banana leaf" },
       { src: "/images/categories/idli-dosa-batters.webp", alt: "Soft idlis and crisp dosa" },

@@ -53,6 +53,9 @@
     outline-offset: 2px;
     border-radius: 6px;
   }
+  .font-serif {
+    font-variant-numeric: lining-nums;
+  }
   ::selection {
     background: var(--color-gold-soft);
     color: var(--color-navy);
@@ -85,6 +88,13 @@ html.lenis body {
     .container-nv {
       max-width: 1440px;
     }
+  }
+  /* Wider container for catalogue pages (sidebar + 6-column grid). */
+  .container-shop {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 2.4vw, 40px);
   }
   .no-scrollbar {
     scrollbar-width: none;

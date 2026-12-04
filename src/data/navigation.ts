@@ -1,9 +1,9 @@
 import { categories, categoryHref } from "./categories";
 
 export const mainNav = [
-  { label: "All Products", href: "/products" },
+  { label: "All Products", href: "/shop" },
   ...categories.map((c) => ({ label: c.navLabel, href: categoryHref(c.slug) })),
-  { label: "Offers", href: "/offers" },
+  { label: "Offers", href: "/collections/offers" },
 ];
 
 /** Static info pages. Content arrives in later phases; routes exist now. */

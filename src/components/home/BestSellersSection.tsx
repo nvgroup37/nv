@@ -13,7 +13,7 @@ export function BestSellersSection() {
           id="bestsellers-heading"
           title="Best Sellers"
           subtitle="Our most loved products, chosen by thousands of customers"
-          action={{ label: "View All", href: "/products" }}
+          action={{ label: "View All", href: "/shop" }}
         />
         <div data-reveal>
           <Carousel

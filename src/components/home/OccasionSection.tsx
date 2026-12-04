@@ -11,7 +11,7 @@ export function OccasionSection() {
           id="occasion-heading"
           title="Ready for Every Occasion"
           subtitle="From everyday meals to special celebrations"
-          action={{ label: "View All Collections", href: "/products" }}
+          action={{ label: "View All Collections", href: "/shop" }}
         />
         <ul className="grid gap-[clamp(12px,1.4vw,22px)] sm:grid-cols-2 lg:grid-cols-4">
           {occasions.map((o) => (

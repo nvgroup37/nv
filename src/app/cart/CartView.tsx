@@ -27,8 +27,8 @@ export function CartView() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-navy">{p.name}</p>
-              <p className="text-sm text-muted">{p.commercials?.packSize}</p>
-              <p className="mt-1 font-bold text-ink">{rupee((p.commercials?.price ?? 0) * qty)}</p>
+              <p className="text-sm text-muted">{p.packSize}</p>
+              <p className="mt-1 font-bold text-ink">{rupee((p.price ?? 0) * qty)}</p>
             </div>
             <div className="flex items-center gap-1 rounded-lg ring-1 ring-line" role="group" aria-label={`${p.name} quantity`}>
               <button type="button" aria-label="Decrease quantity" onClick={() => cart.setQty(p.id, qty - 1)} className="grid size-9 place-items-center text-navy hover:bg-soft">
