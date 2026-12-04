@@ -58,14 +58,14 @@ export function ProductGallery({ product }: { product: Product }) {
 
   const current = images[index];
   const navBtn =
-    "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-navy shadow-card transition hover:scale-105";
+    "absolute top-1/2 z-10 grid size-10 sm:size-11 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-navy shadow-card transition hover:scale-105";
 
   return (
-    <section aria-label={`${product.name} images`} onKeyDown={onKey} className={`grid gap-4 ${many ? "grid-cols-[92px_1fr]" : "grid-cols-1"}`}>
+    <section aria-label={`${product.name} images`} onKeyDown={onKey} className={`flex flex-col-reverse gap-3 sm:grid sm:gap-4 ${many ? "sm:grid-cols-[92px_1fr]" : "sm:grid-cols-1"}`}>
       {many && (
-        <ul className="flex flex-col gap-3" aria-label="Choose image">
+        <ul className="no-scrollbar flex gap-2.5 overflow-x-auto p-1 sm:flex-col sm:gap-3 sm:overflow-visible sm:p-0" aria-label="Choose image">
           {images.map((img, i) => (
-            <li key={img.src}>
+            <li key={img.src} className="w-[68px] shrink-0 sm:w-auto">
               <button
                 type="button"
                 onClick={() => go(i)}
@@ -85,7 +85,7 @@ export function ProductGallery({ product }: { product: Product }) {
       <div>
         <div
           ref={mainRef}
-          className="group relative aspect-[1.02/1] cursor-zoom-in overflow-hidden rounded-[14px] bg-cream shadow-card ring-1 ring-line/60"
+          className="group relative aspect-square cursor-zoom-in overflow-hidden rounded-[12px] sm:aspect-[1.02/1] sm:rounded-[14px] bg-cream shadow-card ring-1 ring-line/60"
           onMouseMove={onMove}
           onMouseLeave={() => setZoom(null)}
           onClick={() => setLightbox(true)}
@@ -153,13 +153,17 @@ export function ProductGallery({ product }: { product: Product }) {
           )}
         </div>
         {many && (
-          <div className="mt-4 flex justify-center gap-1.5" aria-hidden>
+          <div className="mt-3 flex justify-center gap-1.5 sm:mt-4" aria-hidden>
             {images.map((img, i) => (
               <span key={img.src} className={`h-[5px] rounded-full transition-all ${i === index ? "w-6 bg-navy" : "w-3 bg-line"}`} />
             ))}
           </div>
         )}
-        <p className="mt-2 text-center text-[12px] text-muted">Hover to zoom · click to view full screen{product.imageIsPlaceholder ? " · representative photo" : ""}</p>
+        <p className="mt-2 text-center text-[12px] text-muted">
+          <span className="pointer-coarse:hidden">Hover to zoom · click to view full screen</span>
+          <span className="hidden pointer-coarse:inline">Tap to view full screen</span>
+          {product.imageIsPlaceholder ? " · representative photo" : ""}
+        </p>
       </div>
 
       <dialog
@@ -167,7 +171,7 @@ export function ProductGallery({ product }: { product: Product }) {
         onClose={() => setLightbox(false)}
         onKeyDown={onKey}
         aria-label={`${product.name} image viewer`}
-        className="m-auto h-[min(92vh,900px)] w-[min(94vw,1100px)] max-w-none overflow-hidden rounded-2xl bg-white p-0 backdrop:bg-navy-deep/70"
+        className="m-auto h-[min(88dvh,900px)] w-[min(96vw,1100px)] max-w-none overflow-hidden rounded-2xl bg-white p-0 backdrop:bg-navy-deep/70"
         data-lenis-prevent
       >
         {lightbox && (

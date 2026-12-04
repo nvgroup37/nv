@@ -18,7 +18,7 @@ export function ShopBand({ title, description, crumbs }: { title: string; descri
   return (
     <section className="relative overflow-hidden border-b border-line/60 bg-[linear-gradient(180deg,#fcfbf9_0%,#fbf7f0_100%)]">
       <div className="container-shop relative">
-        <nav aria-label="Breadcrumb" className="pt-3 text-[13.5px]">
+        <nav aria-label="Breadcrumb" className="pt-3 text-[12.5px] sm:text-[13.5px]">
           <ol className="flex flex-wrap items-center gap-2 text-muted">
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1;
@@ -40,7 +40,7 @@ export function ShopBand({ title, description, crumbs }: { title: string; descri
           </ol>
         </nav>
 
-        <div className="flex items-center gap-6 pb-5 pt-1">
+        <div className="flex items-center gap-6 pb-4 pt-1 sm:pb-5">
           <Image
             src="/images/decor/spices-left.webp"
             alt=""
@@ -50,8 +50,8 @@ export function ShopBand({ title, description, crumbs }: { title: string; descri
             className="pointer-events-none -ml-3 hidden h-[92px] w-auto mix-blend-multiply xl:block"
           />
           <div className="min-w-0 flex-1">
-            <h1 className="font-serif text-[clamp(34px,3.2vw,46px)] font-bold leading-tight text-navy">{title}</h1>
-            <p className="mt-1 text-[15px] text-ink/75">{description}</p>
+            <h1 className="font-serif text-[clamp(28px,3.2vw,46px)] font-bold leading-tight text-navy">{title}</h1>
+            <p className="mt-1 text-[14px] text-ink/75 sm:text-[15px]">{description}</p>
           </div>
           <Image
             src="/images/decor/leaves-spices.webp"

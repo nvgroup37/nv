@@ -67,7 +67,7 @@ export function DeliveryChecker({ refrigerated }: { refrigerated: boolean }) {
   return (
     <div className="rounded-[12px] bg-soft px-4 py-4 ring-1 ring-[#e6eef6]">
       <div className="flex items-start gap-3">
-        <Truck className="mt-0.5 size-7 shrink-0 text-navy" strokeWidth={1.7} aria-hidden />
+        <Truck className="mt-0.5 size-6 shrink-0 text-navy sm:size-7" strokeWidth={1.7} aria-hidden />
         <div className="min-w-0 flex-1">
           <p className="text-[15px] text-ink">
             Deliver to <strong className="text-navy">{location.label}</strong>
@@ -87,7 +87,7 @@ export function DeliveryChecker({ refrigerated }: { refrigerated: boolean }) {
               aria-invalid={result?.status === "invalid"}
               className="h-10 min-w-0 flex-1 rounded-lg bg-white px-3.5 text-[14px] tracking-wider outline-none ring-1 ring-line focus:ring-blue/50"
             />
-            <button type="submit" className="h-10 rounded-lg bg-navy px-5 text-[14px] font-semibold text-white transition hover:bg-blue">
+            <button type="submit" className="h-10 shrink-0 rounded-lg bg-navy px-4 text-[14px] sm:px-5 font-semibold text-white transition hover:bg-blue">
               Check
             </button>
           </form>

@@ -80,3 +80,12 @@ Old Phase 1 URLs (`/products`, `/category/*`, `/offers`, `/search`) permanently 
 - Recently viewed: per device (`hooks/useRecentlyViewed.ts`).
 - SEO: per-product title/description/canonical/OG, BreadcrumbList + Product JSON-LD.
   `offers` are emitted only for non-demo prices; no ratings are emitted.
+
+## Mobile & tablet
+Fully responsive from 360px phones to 1920px desktops (desktop layouts unchanged).
+- Header: logo + icon row, full-width search, delivery bar; category strip scrolls sideways. Sticky on desktop only.
+- Home: hero stacks photo above text below 1024px with swipe; 3+2 quality steps; 2-column grids; swipeable carousels.
+- Shop: filters & categories in a slide-in drawer (`Filters` button with active count), single-row scrolling chips, 2-column grid.
+- Product page: thumbnails under the photo, tap-to-fullscreen, 3-up pack sizes, swipeable "bought together",
+  and a sticky Add to Cart / Buy Now bar once the main buttons scroll away.
+- Verified with `e2e/mobile.py` (no horizontal overflow on 10 pages at 360/390/414/768/1024px).

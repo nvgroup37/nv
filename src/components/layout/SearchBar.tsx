@@ -62,7 +62,7 @@ export function SearchBar() {
   };
 
   return (
-    <form role="search" onSubmit={submit} className="relative flex h-[48px] w-full max-w-[580px] flex-1">
+    <form role="search" onSubmit={submit} className="relative flex h-[44px] w-full flex-1 lg:h-[48px] lg:max-w-[580px]">
       <label htmlFor="site-search" className="sr-only">
         Search products
       </label>

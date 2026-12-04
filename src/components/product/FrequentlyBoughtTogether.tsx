@@ -22,7 +22,7 @@ export function FrequentlyBoughtTogether({ product, others }: { product: Product
   const mrpTotal = chosen.reduce((n, p) => n + (p.mrp ?? p.price ?? 0), 0);
 
   return (
-    <section aria-labelledby="fbt-heading" className="grid items-center gap-6 rounded-[14px] bg-white p-[clamp(18px,2vw,28px)] shadow-card ring-1 ring-line/70 xl:grid-cols-[minmax(190px,0.55fr)_auto_minmax(230px,0.6fr)]">
+    <section aria-labelledby="fbt-heading" className="grid min-w-0 items-center gap-5 rounded-[14px] bg-white p-[clamp(16px,2vw,28px)] sm:gap-6 shadow-card ring-1 ring-line/70 xl:grid-cols-[minmax(190px,0.55fr)_auto_minmax(230px,0.6fr)]">
       <div>
         <h2 id="fbt-heading" className="font-serif text-[clamp(26px,2.3vw,32px)] font-bold leading-tight text-navy">
           Frequently Bought Together
@@ -30,18 +30,18 @@ export function FrequentlyBoughtTogether({ product, others }: { product: Product
         <p className="mt-1.5 text-[15px] text-muted">Complete your meal with these products</p>
       </div>
 
-      <ul className="flex flex-wrap items-center justify-center gap-1.5 xl:flex-nowrap">
+      <ul className="no-scrollbar -mx-4 flex snap-x scroll-px-4 items-center gap-1.5 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 xl:flex-nowrap">
         {items.map((p, i) => {
           const on = selected.includes(p.id);
           return (
-            <li key={p.id} className="flex items-center gap-2">
+            <li key={p.id} className="flex shrink-0 snap-start items-center gap-1.5">
               {i > 0 && (
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-soft text-navy" aria-hidden>
                   <Plus className="size-4" strokeWidth={2.6} />
                 </span>
               )}
               <label
-                className={`relative flex w-[156px] cursor-pointer flex-col rounded-[12px] p-2.5 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue ${
+                className={`relative flex w-[140px] cursor-pointer sm:w-[156px] flex-col rounded-[12px] p-2.5 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue ${
                   on ? "bg-white ring-2 ring-blue/60" : "bg-soft/60 opacity-70 ring-1 ring-line"
                 }`}
               >

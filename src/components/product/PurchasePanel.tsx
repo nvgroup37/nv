@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Heart, Minus, Plus, Share2, ShoppingCart, Star } from "lucide-react";
 import type { Product } from "@/types/catalog";
 import { discountPercent } from "@/data/products";
@@ -50,6 +50,29 @@ export function PurchasePanel({
   const wishlist = useWishlist();
   const [variantId, setVariantId] = useState(product.variants[0].id);
   const [qty, setQty] = useState(1);
+  const buyRef = useRef<HTMLDivElement>(null);
+  const [showBar, setShowBar] = useState(false);
+
+  // Phones/tablets: sticky purchase bar once the main buttons scroll out of view.
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = buyRef.current;
+      if (el) setShowBar(el.getBoundingClientRect().bottom < 0);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
   const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0];
   const inCart = cart.qtyOf(product.id, variant.id);
   const maxQty = Math.max(1, MAX_QTY_PER_LINE - inCart);
@@ -112,7 +135,7 @@ export function PurchasePanel({
       <div className="mt-5 flex flex-wrap items-baseline gap-3">
         {variant.price !== undefined ? (
           <>
-            <span className={`text-[40px] font-bold leading-none ${off ? "text-danger" : "text-navy"}`}>{rupee(variant.price)}</span>
+            <span className={`text-[34px] font-bold leading-none sm:text-[40px] ${off ? "text-danger" : "text-navy"}`}>{rupee(variant.price)}</span>
             {off > 0 && (
               <>
                 <span className="text-[20px] text-muted line-through">
@@ -135,14 +158,14 @@ export function PurchasePanel({
       {product.variants.length > 1 && (
         <fieldset className="mt-6">
           <legend className="text-[16px] font-semibold text-ink">Pack Size</legend>
-          <div className="mt-2.5 flex flex-wrap gap-3" role="radiogroup" aria-label="Pack size">
+          <div className="mt-2.5 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3" role="radiogroup" aria-label="Pack size">
             {product.variants.map((v) => {
               const selected = v.id === variant.id;
               const vOff = discountPercent(v);
               return (
                 <label
                   key={v.id}
-                  className={`relative grid min-w-[128px] cursor-pointer place-items-center rounded-[10px] px-4 py-2.5 text-center transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue ${
+                  className={`relative grid min-w-0 cursor-pointer place-items-center rounded-[10px] px-2 py-2.5 sm:min-w-[128px] sm:px-4 text-center transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue ${
                     selected ? "bg-[#eef4fb] ring-2 ring-blue" : "bg-white ring-1 ring-line hover:ring-blue/40"
                   }`}
                 >
@@ -186,7 +209,7 @@ export function PurchasePanel({
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-[1.4fr_1fr] gap-3">
+      <div ref={buyRef} className="mt-6 grid grid-cols-[1.4fr_1fr] gap-2.5 sm:gap-3">
         <button
           type="button"
           disabled={!canBuy}
@@ -194,7 +217,7 @@ export function PurchasePanel({
             const q = add();
             if (q) toast(`${product.name} (${variant.packSize}) × ${q} added to cart`);
           }}
-          className="flex h-[56px] items-center justify-center gap-2.5 rounded-[9px] bg-navy text-[17px] font-semibold text-white transition hover:bg-blue active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-muted/40"
+          className="flex h-[52px] items-center justify-center gap-2.5 rounded-[9px] bg-navy text-[16px] sm:h-[56px] sm:text-[17px] font-semibold text-white transition hover:bg-blue active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-muted/40"
         >
           <ShoppingCart className="size-5" strokeWidth={2.2} aria-hidden />
           Add to Cart
@@ -205,7 +228,7 @@ export function PurchasePanel({
           onClick={() => {
             if (add()) router.push(CHECKOUT_ENTRY_ROUTE);
           }}
-          className="h-[56px] rounded-[9px] bg-gold text-[17px] font-semibold text-navy shadow-[0_6px_16px_rgb(247_179_43/0.3)] transition hover:bg-[#ffbe3d] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-[52px] rounded-[9px] bg-gold text-[16px] sm:h-[56px] sm:text-[17px] font-semibold text-navy shadow-[0_6px_16px_rgb(247_179_43/0.3)] transition hover:bg-[#ffbe3d] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Buy Now
         </button>
@@ -233,6 +256,45 @@ export function PurchasePanel({
           <Share2 className="size-[18px]" aria-hidden />
           Share
         </button>
+      </div>
+
+      <div
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-2.5 shadow-[0_-6px_20px_rgb(16_38_77/0.08)] backdrop-blur transition-transform duration-300 lg:hidden ${
+          showBar ? "translate-y-0" : "translate-y-full"
+        }`}
+        aria-hidden={!showBar}
+        inert={!showBar}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] text-muted">
+              {product.name} · {variant.packSize}
+            </p>
+            {variant.price !== undefined && <p className={`text-[19px] font-bold leading-tight ${off ? "text-danger" : "text-navy"}`}>{rupee(variant.price)}</p>}
+          </div>
+          <button
+            type="button"
+            disabled={!canBuy}
+            onClick={() => {
+              const q = add();
+              if (q) toast(`${product.name} (${variant.packSize}) × ${q} added to cart`);
+            }}
+            className="flex h-11 items-center gap-2 rounded-[9px] bg-navy px-4 text-[14.5px] font-semibold text-white disabled:bg-muted/40"
+          >
+            <ShoppingCart className="size-[18px]" aria-hidden />
+            Add
+          </button>
+          <button
+            type="button"
+            disabled={!canBuy}
+            onClick={() => {
+              if (add()) router.push(CHECKOUT_ENTRY_ROUTE);
+            }}
+            className="h-11 rounded-[9px] bg-gold px-4 text-[14.5px] font-semibold text-navy disabled:opacity-50"
+          >
+            Buy Now
+          </button>
+        </div>
       </div>
     </div>
   );

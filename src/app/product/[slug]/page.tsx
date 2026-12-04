@@ -81,8 +81,8 @@ export default async function ProductPage({ params }: { params: Params }) {
   };
 
   return (
-    <div className="container-shop pb-16">
-      <nav aria-label="Breadcrumb" className="py-4 text-[14px]">
+    <div className="container-shop pb-24 lg:pb-16">
+      <nav aria-label="Breadcrumb" className="py-3 text-[12.5px] sm:py-4 sm:text-[14px]">
         <ol className="flex flex-wrap items-center gap-2 text-muted">
           {crumbs.map((c, i) => (
             <li key={c.href} className="flex items-center gap-2">
@@ -101,20 +101,20 @@ export default async function ProductPage({ params }: { params: Params }) {
         </ol>
       </nav>
 
-      <div className="grid items-start gap-[clamp(28px,4vw,60px)] lg:grid-cols-[minmax(0,1.42fr)_minmax(400px,1fr)]">
+      <div className="grid items-start gap-[clamp(24px,4vw,60px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.42fr)_minmax(400px,1fr)]">
         <ProductGallery product={p} />
-        <div>
+        <div className="min-w-0">
           <PurchasePanel product={p} categoryName={cat.name} subName={sub?.name} refrigerated={detail.isRefrigerated} summary={detail.description} />
         </div>
       </div>
 
-      <div className="mt-10 space-y-10">
+      <div className="mt-8 space-y-8 sm:mt-10 sm:space-y-10">
         <BenefitStrip items={detail.benefits} />
         <ProductTabs product={p} detail={detail} />
 
         <section aria-labelledby="related-heading">
           <SectionHeading id="related-heading" title="You May Also Like" action={{ label: "View All", href: categoryHref(cat.slug) }} />
-          <Carousel insetArrows label="Related products" itemClassName="basis-[calc((100%-4*16px)/5)] max-xl:basis-[calc((100%-3*16px)/4)] max-md:basis-[calc((100%-16px)/2)]">
+          <Carousel insetArrows label="Related products" itemClassName="basis-[calc((100%-4*16px)/5)] max-xl:basis-[calc((100%-3*16px)/4)] max-md:basis-[calc((100%-12px)/2.15)]">
             {related.map((r) => (
               <ProductCard key={r.id} product={r} />
             ))}

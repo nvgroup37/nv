@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, LayoutGrid, List, SearchX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid, List, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import type { Product } from "@/types/catalog";
@@ -87,6 +87,15 @@ function EmptyState({ state, message, onClear }: { state: CatalogState; message?
 export function ShopListing({ scope, initial }: { scope: ListingScope; initial: CatalogState }) {
   const [state, setState] = useState<CatalogState>(initial);
   const gridRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const [drawer, setDrawer] = useState(false);
+
+  useEffect(() => {
+    const d = drawerRef.current;
+    if (!d) return;
+    if (drawer && !d.open) d.showModal();
+    if (!drawer && d.open) d.close();
+  }, [drawer]);
   const topRef = useRef<HTMLDivElement>(null);
 
   const scoped: Product[] = useMemo(() => {
@@ -166,10 +175,44 @@ export function ShopListing({ scope, initial }: { scope: ListingScope; initial: 
         <FilterPanel state={state} result={result} scopeBounds={scopeBounds} sizes={sizes} onChange={update} onClear={clearAll} />
       </aside>
 
+      {/* Phone/tablet: the same sidebar inside a slide-in drawer */}
+      <dialog
+        ref={drawerRef}
+        onClose={() => setDrawer(false)}
+        onClick={(e) => e.target === drawerRef.current && setDrawer(false)}
+        aria-label="Categories and filters"
+        className="m-0 ml-auto h-dvh max-h-none w-[min(380px,92vw)] max-w-none bg-page p-0 backdrop:bg-navy-deep/40 lg:hidden"
+        data-lenis-prevent
+      >
+        {drawer && (
+          <div className="flex h-full flex-col">
+            <div className="flex items-center justify-between border-b border-line bg-white px-4 py-3">
+              <p className="font-serif text-[20px] font-bold text-navy">Filters</p>
+              <button type="button" onClick={() => setDrawer(false)} aria-label="Close filters" className="grid size-10 place-items-center rounded-full text-navy hover:bg-soft">
+                <X className="size-5" aria-hidden />
+              </button>
+            </div>
+            <div className="flex-1 space-y-3.5 overflow-y-auto p-3.5">
+              <CategorySidebar activeCategory={scope.category} activeSub={scope.subcategory} />
+              <FilterPanel state={state} result={result} scopeBounds={scopeBounds} sizes={sizes} onChange={update} onClear={clearAll} />
+            </div>
+            <div className="border-t border-line bg-white p-3.5 pb-[calc(env(safe-area-inset-bottom)+14px)]">
+              <button
+                type="button"
+                onClick={() => setDrawer(false)}
+                className="h-12 w-full rounded-[9px] bg-navy text-[15.5px] font-semibold text-white hover:bg-blue"
+              >
+                Show {result.total} product{result.total === 1 ? "" : "s"}
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
+
       <div ref={topRef} className="@container min-w-0 scroll-mt-44">
         {/* chips + sort */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-wrap gap-[7px]" role="group" aria-label="Quick filters">
+        <div className="flex flex-col-reverse gap-3 lg:flex-row lg:items-start lg:justify-between">
+          <div className="no-scrollbar -mx-4 flex gap-[7px] overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:flex-wrap" role="group" aria-label="Quick filters">
             {visibleChips.map((c) => {
               const active = state.chip === c.key;
               return (
@@ -178,7 +221,7 @@ export function ShopListing({ scope, initial }: { scope: ListingScope; initial: 
                   type="button"
                   aria-pressed={active}
                   onClick={() => update({ chip: active && c.key !== "all" ? "all" : c.key })}
-                  className={`h-[34px] rounded-full px-3 text-[13px] font-medium transition ${
+                  className={`h-[34px] shrink-0 rounded-full px-3 text-[13px] font-medium transition ${
                     active ? "bg-navy text-white shadow-sm" : "bg-white text-ink/85 ring-1 ring-line hover:text-navy hover:ring-blue/40"
                   }`}
                 >
@@ -187,13 +230,27 @@ export function ShopListing({ scope, initial }: { scope: ListingScope; initial: 
               );
             })}
           </div>
-          <label className="flex shrink-0 items-center gap-2.5 text-[14px] text-ink/80">
-            Sort by
-            <span className="relative">
+          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setDrawer(true)}
+            className="flex h-[38px] flex-1 items-center justify-center gap-2 rounded-lg bg-white px-4 text-[14px] font-semibold text-navy ring-1 ring-line hover:ring-blue/40 sm:flex-none lg:hidden"
+          >
+            <SlidersHorizontal className="size-4" aria-hidden />
+            Filters
+            {activeFilterCount(state) - (state.chip !== "all" ? 1 : 0) - (state.q ? 1 : 0) > 0 && (
+              <span className="grid size-5 place-items-center rounded-full bg-gold text-[11px] font-bold text-navy">
+                {activeFilterCount(state) - (state.chip !== "all" ? 1 : 0) - (state.q ? 1 : 0)}
+              </span>
+            )}
+          </button>
+          <label className="flex flex-1 shrink-0 items-center justify-end gap-2.5 text-[14px] text-ink/80 sm:flex-none">
+            <span className="max-sm:sr-only">Sort by</span>
+            <span className="relative w-full sm:w-auto">
               <select
                 value={state.sort}
                 onChange={(e) => update({ sort: e.target.value as CatalogState["sort"] })}
-                className="h-[38px] w-[170px] appearance-none rounded-lg bg-white pl-3.5 pr-9 text-[14px] font-medium text-navy ring-1 ring-line outline-none focus:ring-blue/50"
+                className="h-[38px] w-full min-w-[150px] appearance-none rounded-lg sm:w-[170px] bg-white pl-3.5 pr-9 text-[14px] font-medium text-navy ring-1 ring-line outline-none focus:ring-blue/50"
               >
                 {SORT_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -204,11 +261,12 @@ export function ShopListing({ scope, initial }: { scope: ListingScope; initial: 
               <ChevronLeft className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 -rotate-90 text-navy" aria-hidden />
             </span>
           </label>
+          </div>
         </div>
 
         {/* count + view */}
         <div className="mt-3.5 flex items-center justify-between gap-3">
-          <p className="text-[14px] text-ink/75" role="status" aria-live="polite">
+          <p className="text-[13px] text-ink/75 sm:text-[14px]" role="status" aria-live="polite">
             {result.total ? `Showing ${result.from} - ${result.to} of ${result.total} products` : "No products found"}
           </p>
           <div className="flex overflow-hidden rounded-lg ring-1 ring-line" role="group" aria-label="Layout">

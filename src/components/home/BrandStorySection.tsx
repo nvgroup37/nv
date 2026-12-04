@@ -11,8 +11,8 @@ export function BrandStorySection() {
     <section aria-labelledby="story-heading" className="relative pt-12">
       <Leaf className="pointer-events-none absolute -left-5 bottom-6 w-24 rotate-[40deg] opacity-80" tone="#9bbf86" />
       <div className="container-nv grid gap-[clamp(14px,1.4vw,22px)] lg:grid-cols-[1.95fr_1fr]">
-        <div data-reveal className="relative grid min-h-[490px] overflow-hidden rounded-[14px] bg-story shadow-lift md:grid-cols-[1fr_1.08fr]">
-          <div className="relative min-h-[300px]">
+        <div data-reveal className="relative grid md:min-h-[490px] overflow-hidden rounded-[14px] bg-story shadow-lift md:grid-cols-[1fr_1.08fr]">
+          <div className="relative min-h-[240px] sm:min-h-[300px]">
             <Image
               src="/images/story/brand-story.webp"
               alt="Spread of Indian dishes — biryani, curry, spices and flatbread — on a dark wooden table"
@@ -29,7 +29,7 @@ export function BrandStorySection() {
               <br />
               Made for Today
             </h2>
-            <p className="mt-5 max-w-[400px] text-[16.5px] leading-[1.7] text-white/80">
+            <p className="mt-4 max-w-[400px] text-[15px] leading-[1.7] sm:mt-5 sm:text-[16.5px] text-white/80">
               At Narayan-Varchas, we bring you the authentic taste of Indian kitchens with high-quality ingredients,
               traditional recipes and modern hygiene standards. Our products are crafted with care to make your
               everyday cooking easier and tastier.
@@ -55,8 +55,8 @@ export function BrandStorySection() {
               const Icon = icons[w.icon as keyof typeof icons];
               return (
                 <li key={w.id} className="flex items-center gap-4">
-                  <span className="grid size-[72px] shrink-0 place-items-center rounded-full bg-gold-soft ring-1 ring-gold/25">
-                    <Icon className="size-[30px] text-navy" strokeWidth={1.7} aria-hidden />
+                  <span className="grid size-14 shrink-0 sm:size-[72px] place-items-center rounded-full bg-gold-soft ring-1 ring-gold/25">
+                    <Icon className="size-6 text-navy sm:size-[30px]" strokeWidth={1.7} aria-hidden />
                   </span>
                   <span>
                     <span className="block text-[17px] font-semibold text-navy">{w.title}</span>

@@ -16,7 +16,7 @@ export function RecentlyViewed({ currentId }: { currentId: string }) {
   return (
     <section aria-labelledby="recent-heading">
       <SectionHeading id="recent-heading" title="Recently Viewed" />
-      <Carousel insetArrows label="Recently viewed" itemClassName="basis-[calc((100%-5*16px)/6)] max-xl:basis-[calc((100%-3*16px)/4)]">
+      <Carousel insetArrows label="Recently viewed" itemClassName="basis-[calc((100%-5*16px)/6)] max-xl:basis-[calc((100%-3*16px)/4)] max-md:basis-[calc((100%-12px)/2.15)]">
         {items.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}

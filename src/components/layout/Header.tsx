@@ -34,10 +34,10 @@ function AccountMenu() {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-lg px-2 py-2 text-[15px] font-semibold text-navy transition hover:bg-soft"
+        className="flex items-center gap-2 rounded-lg p-2 text-[15px] font-semibold text-navy transition hover:bg-soft"
       >
-        <User className="size-[26px]" strokeWidth={1.9} aria-hidden />
-        Account
+        <User className="size-[25px] lg:size-[26px]" strokeWidth={1.9} aria-hidden />
+        <span className="max-md:sr-only">Account</span>
       </button>
       {open && (
         <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-xl border border-line bg-white p-2 shadow-lift">
@@ -91,16 +91,16 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? "shadow-[0_6px_24px_rgb(16_38_77/0.08)]" : ""}`}>
-      <div className="container-shop flex items-center gap-[clamp(16px,2.2vw,36px)] py-2.5">
-        <Link href="/" aria-label="Narayan-Varchas home" className="flex shrink-0 items-center gap-4 ">
+    <header className={`relative z-40 bg-white transition-shadow lg:sticky lg:top-0 ${scrolled ? "shadow-[0_6px_24px_rgb(16_38_77/0.08)]" : ""}`}>
+      <div className="container-shop flex flex-wrap items-center gap-x-[clamp(10px,2.2vw,36px)] gap-y-2 py-2 lg:flex-nowrap lg:py-2.5">
+        <Link href="/" aria-label="Narayan-Varchas home" className="order-1 flex shrink-0 items-center gap-4">
           <Image
             src="/images/brand/logo.webp"
             alt="Narayan-Varchas"
             width={640}
             height={350}
             priority
-            className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[58px]" : "h-[80px]"}`}
+            className={`w-auto transition-[height] duration-300 ${scrolled ? "h-[44px] lg:h-[58px]" : "h-[52px] lg:h-[80px]"}`}
           />
           <span className="hidden text-[13.5px] leading-snug text-navy min-[1360px]:block">
             Authentic Taste
@@ -112,7 +112,7 @@ export function Header() {
         <button
           type="button"
           onClick={openLocationDialog}
-          className="flex h-[48px] w-[240px] shrink-0 items-center gap-2.5 rounded-[9px] border border-line bg-soft/70 px-3.5 text-left transition hover:border-blue/30 hover:bg-white max-lg:hidden"
+          className="order-2 flex h-[48px] w-[240px] shrink-0 items-center gap-2.5 rounded-[9px] border border-line bg-soft/70 px-3.5 text-left transition hover:border-blue/30 hover:bg-white max-lg:hidden"
           aria-label={`Delivery location: ${location.label}. Change location`}
         >
           <MapPin className="size-[18px] shrink-0 text-navy" strokeWidth={2.2} aria-hidden />
@@ -123,16 +123,19 @@ export function Header() {
           <ChevronDown className="size-4 text-navy" aria-hidden />
         </button>
 
-        <Suspense fallback={<div className="h-[48px] max-w-[580px] flex-1 rounded-[9px] bg-soft" />}>
-          <SearchBar />
-        </Suspense>
+        {/* On phones/tablets the search drops to its own full-width row. */}
+        <div className="order-4 flex w-full basis-full lg:order-3 lg:w-auto lg:flex-1 lg:basis-auto">
+          <Suspense fallback={<div className="h-[48px] w-full max-w-[580px] rounded-[9px] bg-soft" />}>
+            <SearchBar />
+          </Suspense>
+        </div>
 
-        <nav aria-label="Account" className="ml-auto flex shrink-0 items-center gap-[clamp(8px,1.6vw,26px)]">
+        <nav aria-label="Account" className="order-3 ml-auto flex shrink-0 items-center gap-[clamp(2px,1.6vw,26px)] lg:order-4">
           <AccountMenu />
           <Link
             href="/wishlist"
             aria-label={`Wishlist, ${wishlist.count} items`}
-            className="flex items-center gap-2 rounded-lg px-2 py-2 text-[15px] font-semibold text-navy transition hover:bg-soft"
+            className="flex items-center gap-2 rounded-lg p-2 text-[15px] font-semibold text-navy transition hover:bg-soft"
           >
             <span className="relative">
               <Heart className="size-[24px]" strokeWidth={1.9} aria-hidden />
@@ -141,14 +144,28 @@ export function Header() {
             <span className="max-xl:hidden">Wishlist</span>
           </Link>
           <Link href="/cart" aria-label={`Cart, ${count} items`} className="relative rounded-lg p-2 text-navy transition hover:bg-soft">
-            <ShoppingCart className="size-[28px]" strokeWidth={1.9} aria-hidden />
+            <ShoppingCart className="size-[26px] lg:size-[28px]" strokeWidth={1.9} aria-hidden />
             <CountBadge n={count} />
           </Link>
         </nav>
+
+        {/* Phone/tablet delivery bar */}
+        <button
+          type="button"
+          onClick={openLocationDialog}
+          className="order-5 -mt-0.5 flex w-full items-center gap-1.5 text-left text-[13px] text-ink lg:hidden"
+          aria-label={`Delivery location: ${location.label}. Change location`}
+        >
+          <MapPin className="size-4 shrink-0 text-navy" strokeWidth={2.2} aria-hidden />
+          <span className="truncate">
+            Deliver to <strong className="font-semibold text-navy">{location.label}</strong>
+          </span>
+          <ChevronDown className="size-3.5 shrink-0 text-navy" aria-hidden />
+        </button>
       </div>
 
       <nav aria-label="Product categories" className="border-y border-line/80 bg-[#fafafb]">
-        <ul className="container-shop no-scrollbar flex h-[52px] items-center justify-between gap-2 overflow-x-auto">
+        <ul className="container-shop no-scrollbar flex h-[46px] items-center gap-1 overflow-x-auto lg:h-[52px] lg:justify-between lg:gap-2">
           {mainNav.map((item, i) => {
             const active = item.href === "/shop" ? pathname === "/shop" : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -156,7 +173,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center gap-2 rounded-lg px-3 py-[9px] text-[14px] font-medium transition ${
+                  className={`relative flex items-center gap-2 rounded-lg px-3 py-[7px] text-[13.5px] font-medium transition lg:py-[9px] lg:text-[14px] ${
                     active ? "bg-gold-soft font-semibold text-navy shadow-[inset_0_0_0_1px_rgb(247_179_43/0.25)]" : "text-navy hover:bg-soft hover:text-blue"
                   }`}
                 >

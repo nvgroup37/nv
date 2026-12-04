@@ -151,15 +151,15 @@ export function ProductCard({
 }) {
   if (layout === "list") {
     return (
-      <article className="group flex items-center gap-5 rounded-[var(--radius-card)] bg-white p-3 shadow-card ring-1 ring-line/70 transition hover:shadow-lift">
-        <div className="relative aspect-[1.5/1] w-[190px] shrink-0 overflow-hidden rounded-[7px]">
+      <article className="group flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] bg-white p-3 shadow-card ring-1 ring-line/70 transition hover:shadow-lift sm:flex-nowrap sm:gap-5">
+        <div className="relative aspect-[1.5/1] w-[120px] shrink-0 overflow-hidden rounded-[7px] sm:w-[190px]">
           <ProductBadgePill badge={product.badge} />
           <Link href={productHref(product.slug)} tabIndex={-1} aria-hidden className="absolute inset-0">
             <Image src={product.image} alt={product.imageAlt} fill sizes="190px" className="object-cover" priority={priority} />
           </Link>
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[16px] font-semibold text-navy">
+          <h3 className="text-[15px] font-semibold text-navy sm:text-[16px]">
             <Link href={productHref(product.slug)} className="hover:text-blue">
               {product.name}
             </Link>
@@ -170,7 +170,7 @@ export function ProductCard({
           </div>
           <AvailabilityLine product={product} />
         </div>
-        <div className="flex w-[180px] shrink-0 flex-col items-end gap-3">
+        <div className="flex w-full shrink-0 flex-row-reverse items-center gap-3 sm:w-[180px] sm:flex-col sm:items-end">
           <WishlistButton product={product} className="ring-1 ring-line" />
           <AddToCartButton product={product} />
         </div>

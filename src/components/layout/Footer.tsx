@@ -36,8 +36,8 @@ function FooterCol({ title, links }: { title: string; links: { label: string; hr
 export function Footer() {
   return (
     <footer className="border-t border-line/70 bg-[#fcfdfe]">
-      <div className="container-nv grid gap-10 pb-8 pt-10 md:grid-cols-2 lg:grid-cols-[1.45fr_1fr_0.75fr_0.75fr_1.15fr]">
-        <div>
+      <div className="container-nv grid grid-cols-2 gap-x-6 gap-y-9 pb-8 pt-10 md:grid-cols-3 lg:grid-cols-[1.45fr_1fr_0.75fr_0.75fr_1.15fr] lg:gap-10">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <Link href="/" aria-label="Narayan-Varchas home" className="inline-block">
             <Image src="/images/brand/logo.webp" alt="Narayan-Varchas" width={640} height={350} className="h-[96px] w-auto" />
           </Link>
@@ -68,7 +68,7 @@ export function Footer() {
         <FooterCol title="Shop" links={footerNav.shop} />
         <FooterCol title="Company" links={footerNav.company} />
         <FooterCol title="Help" links={footerNav.help} />
-        <div className="lg:border-l lg:border-line lg:pl-10">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1 lg:border-l lg:border-line lg:pl-10">
           <h2 className="text-[15px] font-semibold text-navy">Stay Updated</h2>
           <p className="mt-2 text-[14px] leading-relaxed text-muted">
             Get exclusive offers and be the first to know when our app launches.

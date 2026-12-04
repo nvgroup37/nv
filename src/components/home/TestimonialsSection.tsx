@@ -25,7 +25,7 @@ export function TestimonialsSection() {
         <div data-reveal>
           <Carousel
             label="Customer testimonials"
-            itemClassName="basis-[calc((100%-3*18px)/4)] max-xl:basis-[calc((100%-18px)/2)] max-sm:basis-full"
+            itemClassName="basis-[calc((100%-3*18px)/4)] max-xl:basis-[calc((100%-18px)/2)] max-sm:basis-[86%]"
             gapClassName="gap-[18px]"
           >
             {testimonials.items.map((t, i) => (

@@ -14,7 +14,7 @@ export function PageShell({
   children?: ReactNode;
 }) {
   return (
-    <div className="container-nv min-h-[50vh] pb-16 pt-8">
+    <div className="container-nv min-h-[50vh] pb-16 pt-5 sm:pt-8">
       <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>

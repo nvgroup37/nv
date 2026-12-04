@@ -11,7 +11,7 @@ interface Props {
 
 export function PillLink({ label, href, onClick }: { label: string; href?: string; onClick?: () => void }) {
   const cls =
-    "group inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-cream px-5 text-[13px] font-semibold text-navy shadow-pill ring-1 ring-gold/15 transition hover:-translate-y-0.5 hover:bg-gold-soft";
+    "group inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-cream px-3.5 text-[12px] font-semibold sm:h-11 sm:gap-2 sm:px-5 sm:text-[13px] text-navy shadow-pill ring-1 ring-gold/15 transition hover:-translate-y-0.5 hover:bg-gold-soft";
   const inner = (
     <>
       {label}
@@ -31,12 +31,12 @@ export function PillLink({ label, href, onClick }: { label: string; href?: strin
 
 export function SectionHeading({ id, title, subtitle, action }: Props) {
   return (
-    <div className="mb-5 flex items-end justify-between gap-6" data-reveal>
-      <div>
-        <h2 id={id} className="font-serif text-[clamp(30px,2.8vw,42px)] font-bold leading-[1.15] tracking-[-0.01em] text-navy">
+    <div className="mb-4 flex items-end justify-between gap-3 sm:mb-5 sm:gap-6" data-reveal>
+      <div className="min-w-0">
+        <h2 id={id} className="font-serif text-[clamp(25px,2.8vw,42px)] font-bold leading-[1.15] tracking-[-0.01em] text-navy">
           {title}
         </h2>
-        {subtitle && <p className="mt-1 text-[16px] text-muted">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-[14px] text-muted sm:text-[16px]">{subtitle}</p>}
       </div>
       {action && <PillLink {...action} />}
     </div>

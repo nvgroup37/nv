@@ -13,7 +13,7 @@ export function OccasionSection() {
           subtitle="From everyday meals to special celebrations"
           action={{ label: "View All Collections", href: "/shop" }}
         />
-        <ul className="grid gap-[clamp(12px,1.4vw,22px)] sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-[clamp(10px,1.4vw,22px)] lg:grid-cols-4">
           {occasions.map((o) => (
             <li key={o.id} data-reveal>
               <Link
@@ -29,9 +29,9 @@ export function OccasionSection() {
                     className="object-cover transition duration-500 group-hover:scale-[1.06]"
                   />
                 </div>
-                <div className="px-5 pb-4 pt-3.5">
-                  <h3 className="text-[17px] font-semibold text-navy group-hover:text-blue">{o.title}</h3>
-                  <p className="mt-0.5 text-[15px] text-blue/80">{o.subtitle}</p>
+                <div className="px-3 pb-3 pt-2.5 sm:px-5 sm:pb-4 sm:pt-3.5">
+                  <h3 className="text-[14.5px] font-semibold text-navy sm:text-[17px] group-hover:text-blue">{o.title}</h3>
+                  <p className="mt-0.5 text-[12.5px] text-blue/80 sm:text-[15px]">{o.subtitle}</p>
                 </div>
               </Link>
             </li>

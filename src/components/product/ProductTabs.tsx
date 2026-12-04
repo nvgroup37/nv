@@ -55,13 +55,13 @@ export function ProductTabs({ product, detail }: { product: Product; detail: Pro
       content: (
         <div className="grid gap-8 lg:grid-cols-[1fr_minmax(320px,440px)]">
           <div>
-            <h2 className="font-serif text-[30px] font-bold text-navy">Product Description</h2>
-            <p className="mt-3 text-[16px] leading-[1.75] text-ink/80">{detail.description}</p>
+            <h2 className="font-serif text-[24px] font-bold text-navy sm:text-[30px]">Product Description</h2>
+            <p className="mt-3 text-[15px] leading-[1.75] text-ink/80 sm:text-[16px]">{detail.description}</p>
             {detail.descriptionIsGeneral && (
               <p className="mt-3 text-[12.5px] text-muted">General description — detailed product information will be added from the pack label.</p>
             )}
           </div>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-start rounded-[12px] bg-soft p-5 ring-1 ring-[#e8eff6]">
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-4 self-start min-[440px]:grid-cols-2 sm:gap-y-5 rounded-[12px] bg-soft p-5 ring-1 ring-[#e8eff6]">
             {detail.attributes.map((a) => {
               const Icon = attrIcon[a.icon];
               return (
@@ -220,7 +220,7 @@ export function ProductTabs({ product, detail }: { product: Product; detail: Pro
 
   return (
     <section id="reviews" className="scroll-mt-44 rounded-[14px] bg-white shadow-card ring-1 ring-line/70" aria-label="Product information">
-      <div role="tablist" aria-label="Product information" onKeyDown={onKey} className="no-scrollbar flex gap-1 overflow-x-auto border-b border-line px-4">
+      <div role="tablist" aria-label="Product information" onKeyDown={onKey} className="no-scrollbar flex gap-0.5 overflow-x-auto border-b border-line px-2 sm:gap-1 sm:px-4">
         {tabs.map((t, i) => (
           <button
             key={t.id}
@@ -234,7 +234,7 @@ export function ProductTabs({ product, detail }: { product: Product; detail: Pro
             aria-controls={`${uid}-panel-${t.id}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`relative shrink-0 px-5 py-4 text-[15.5px] transition after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-full ${
+            className={`relative shrink-0 px-3.5 py-3.5 text-[14.5px] sm:px-5 sm:py-4 sm:text-[15.5px] transition after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-full ${
               i === active ? "font-semibold text-navy after:bg-navy" : "text-ink/70 hover:text-navy"
             }`}
           >
@@ -250,7 +250,7 @@ export function ProductTabs({ product, detail }: { product: Product; detail: Pro
           aria-labelledby={`${uid}-tab-${t.id}`}
           hidden={i !== active}
           tabIndex={0}
-          className="px-[clamp(20px,2.4vw,36px)] py-7"
+          className="px-[clamp(16px,2.4vw,36px)] py-6 sm:py-7"
         >
           {t.content}
         </div>

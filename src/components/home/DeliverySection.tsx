@@ -22,9 +22,9 @@ export function DeliverySection() {
             const Icon = icons[d.icon as keyof typeof icons];
             return (
               <li key={d.id} data-reveal className="flex items-center gap-4 rounded-[var(--radius-card)] bg-soft px-4 py-5 ring-1 ring-[#e9f0f6]">
-                <span className="grid size-[70px] shrink-0 place-items-center rounded-full bg-white shadow-card">
+                <span className="grid size-14 sm:size-[70px] shrink-0 place-items-center rounded-full bg-white shadow-card">
                   <Icon
-                    className={`size-9 ${d.icon === "zap" ? "text-gold" : "text-navy"}`}
+                    className={`size-7 sm:size-9 ${d.icon === "zap" ? "text-gold" : "text-navy"}`}
                     fill={d.icon === "zap" ? "#f7b32b" : "none"}
                     strokeWidth={1.8}
                     aria-hidden

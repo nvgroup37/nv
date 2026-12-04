@@ -37,7 +37,7 @@ export function Toaster() {
     <div
       aria-live="polite"
       role="status"
-      className="pointer-events-none fixed bottom-6 left-1/2 z-[80] flex -translate-x-1/2 flex-col items-center gap-2"
+      className="pointer-events-none fixed bottom-[calc(env(safe-area-inset-bottom)+88px)] left-1/2 z-[80] w-max max-w-[calc(100vw-32px)] lg:bottom-6 flex -translate-x-1/2 flex-col items-center gap-2"
     >
       {items.map((t) => {
         const Icon = t.kind === "wishlist" ? Heart : t.kind === "info" ? Info : CheckCircle2;

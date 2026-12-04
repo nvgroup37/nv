@@ -82,7 +82,7 @@ export function Carousel({ label, children, itemClassName, gapClassName = "gap-4
     <div className="relative" role="region" aria-roledescription="carousel" aria-label={label}>
       <ul
         ref={track}
-        className={`no-scrollbar -my-3 flex snap-x snap-mandatory overflow-x-auto py-3 ${gapClassName}`}
+        className={`no-scrollbar -mx-[var(--bleed,0px)] -my-3 flex snap-x snap-mandatory overflow-x-auto px-[var(--bleed,0px)] py-3 ${gapClassName}`}
         tabIndex={0}
         aria-label={`${label} items`}
       >
@@ -99,14 +99,14 @@ export function Carousel({ label, children, itemClassName, gapClassName = "gap-4
         label={`Previous ${label}`}
         onClick={() => page(-1)}
         disabled={!canPrev}
-        className={`absolute left-0 top-1/2 z-10 -translate-y-1/2 ${insetArrows ? "-translate-x-1/3" : "-translate-x-[calc(100%+6px)] max-[1400px]:-translate-x-1/2"}`}
+        className={`absolute left-0 top-1/2 z-10 -translate-y-1/2 max-md:hidden ${insetArrows ? "-translate-x-1/3" : "-translate-x-[calc(100%+6px)] max-[1400px]:-translate-x-1/2"}`}
       />
       <ArrowButton
         dir="next"
         label={`Next ${label}`}
         onClick={() => page(1)}
         disabled={!canNext}
-        className={`absolute right-0 top-1/2 z-10 -translate-y-1/2 ${insetArrows ? "translate-x-1/3" : "translate-x-[calc(100%+6px)] max-[1400px]:translate-x-1/2"}`}
+        className={`absolute right-0 top-1/2 z-10 -translate-y-1/2 max-md:hidden ${insetArrows ? "translate-x-1/3" : "translate-x-[calc(100%+6px)] max-[1400px]:translate-x-1/2"}`}
       />
     </div>
   );

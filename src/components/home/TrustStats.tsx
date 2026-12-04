@@ -45,15 +45,15 @@ export function TrustStats() {
           return (
             <li
               key={s.id}
-              className={`flex items-center justify-center gap-4 py-7 ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
+              className={`flex items-center gap-3 px-2 py-5 sm:justify-center sm:gap-4 sm:py-7 max-lg:[&:nth-child(even)]:border-l max-lg:[&:nth-child(even)]:border-line max-lg:[&:nth-child(-n+2)]:border-b max-lg:[&:nth-child(-n+2)]:border-line ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
             >
-              <Icon className="size-[46px] shrink-0 text-gold" strokeWidth={2.3} fill={s.icon === "pin" || s.icon === "shield" ? "#f7b32b" : "none"} stroke={s.icon === "pin" || s.icon === "shield" ? "#fff" : "currentColor"} aria-hidden />
+              <Icon className="size-9 shrink-0 text-gold sm:size-[46px]" strokeWidth={2.3} fill={s.icon === "pin" || s.icon === "shield" ? "#f7b32b" : "none"} stroke={s.icon === "pin" || s.icon === "shield" ? "#fff" : "currentColor"} aria-hidden />
               <div className="leading-tight">
-                <p className="text-[26px] font-bold text-navy">
+                <p className="text-[20px] font-bold text-navy sm:text-[26px]">
                   <span data-count={s.value}>{fmt(s.value)}</span>
                   {s.suffix}
                 </p>
-                <p className="mt-0.5 text-[15px] text-ink/80">{s.label}</p>
+                <p className="mt-0.5 text-[12.5px] text-ink/80 sm:text-[15px]">{s.label}</p>
               </div>
             </li>
           );

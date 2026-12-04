@@ -18,7 +18,7 @@ export function BestSellersSection() {
         <div data-reveal>
           <Carousel
             label="Best sellers"
-            itemClassName="basis-[calc((100%-5*16px)/6)] max-xl:basis-[calc((100%-3*16px)/4)] max-md:basis-[calc((100%-16px)/2)]"
+            itemClassName="basis-[calc((100%-5*16px)/6)] max-xl:basis-[calc((100%-3*16px)/4)] max-md:basis-[calc((100%-12px)/2.15)]"
           >
             {bestSellers.map((p) => (
               <ProductCard key={p.id} product={p} />
